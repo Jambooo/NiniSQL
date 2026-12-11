@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f0e7">
+  <meta name="description" content="从日本带回来的包裹。请收件人亲自拆开。">
+  <title>给你的神秘小礼物</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f4f0e7;
+      --sheet: #fffcf5;
+      --ink: #213c36;
+      --soft: #53675e;
+      --green: #215648;
+      --line: #cbd0bf;
+      --mint: #e4ebe1;
+      --red: #a64537;
+      --serif: 'Songti SC', 'STSong', 'Noto Serif CJK SC', SimSun, serif;
+      --sans: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif;
+      --mono: 'Courier New', monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; min-width: 280px; min-height: 100vh; background: var(--paper); color: var(--ink); font: 16px/1.65 var(--sans); }
+    body::before { content: ''; display: block; height: 8px; background: repeating-linear-gradient(122deg, var(--red) 0 12px, var(--paper) 12px 24px, var(--green) 24px 36px, var(--paper) 36px 48px); }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, input:focus-visible { outline: 3px solid #a64537; outline-offset: 4px; }
+    h1, h2, p, figure { margin: 0; }
+    img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .wrap { width: min(1100px, 100% - 64px); margin-inline: auto; }
+    .masthead { display: flex; align-items: center; justify-content: space-between; min-height: 77px; border-bottom: 1px solid var(--line); gap: 12px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 700; }
+    .brand-mark { display: grid; place-items: center; width: 31px; height: 31px; border: 1px solid var(--green); border-radius: 50%; color: var(--green); font-size: 17px; line-height: 1; }
+    .masthead-meta { color: var(--soft); font: 700 12px/1.4 var(--mono); letter-spacing: .14em; text-align: right; }
+    .progress { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; list-style: none; margin: 25px 0 0; padding: 0; }
+    .progress li { color: var(--soft); font-size: 13px; padding-top: 8px; border-top: 2px solid var(--line); }
+    .progress .done { border-color: #8aa596; }
+    .progress [aria-current="step"] { border-color: var(--red); color: var(--red); font-weight: 700; }
+    .stage { min-height: 530px; padding: 54px 0 60px; animation: arrive .32s ease-out both; }
+    @keyframes arrive { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
+    .stage h1:focus { outline: none; }
+    .eyebrow { margin-bottom: 10px; color: var(--red); font: 700 13px/1.5 var(--mono), var(--sans); letter-spacing: .13em; }
+    h1, h2 { font-family: var(--serif); letter-spacing: -.045em; font-weight: 800; }
+    h1 { font-size: clamp(35px, 5vw, 58px); line-height: 1.17; }
+    h2 { font-size: clamp(24px, 3vw, 34px); line-height: 1.3; }
+    .lede { color: var(--soft); margin-top: 12px; }
+    .hero { display: grid; grid-template-columns: 1.03fr 1fr; gap: clamp(36px, 7vw, 94px); align-items: center; }
+    .lock-stage {
+      display: grid;
+      place-items: center;
+      padding: 26px 22px 34px;
+      border: 1px solid #213b32;
+      background: radial-gradient(ellipse at 50% 45%, #2a473a, #152a23 85%);
+    }
+    .lock-card {
+      width: min(100%, 398px);
+      padding: clamp(18px, 3vw, 28px);
+      border: 1px solid #d6cdb9;
+      background: #f8f2e4;
+      box-shadow: 7px 7px 0 #b44e3b, 11px 17px 25px #14251eb3;
+      text-align: center;
+    }
+    .lock-stamp { display: inline-block; margin: 0 0 23px; padding: 4px 9px; border: 1px solid #b77765; color: #90382d; font: 700 12px/1.45 var(--sans); letter-spacing: .1em; }
+    .lock-symbol { position: relative; display: block; width: 38px; height: 43px; margin: 0 auto 15px; }
+    .lock-symbol::before { content: ''; position: absolute; top: 0; left: 6px; width: 26px; height: 28px; border: 4px solid #566454; border-bottom: 0; border-radius: 15px 15px 0 0; }
+    .lock-symbol::after { content: ''; position: absolute; inset: 18px 0 0; border: 1px solid #73602e; border-radius: 3px; background: radial-gradient(circle at 50% 42%, #514528 0 2px, transparent 2.5px), linear-gradient(120deg, #dfc779, #b4934d); }
+    .lock-symbol.open::before { transform: translate(6px, -4px) rotate(22deg); transform-origin: right bottom; }
+    .lock-symbol::before { transform-origin: right bottom; transition: transform .55s cubic-bezier(.2,.8,.2,1); }
+    .lock-symbol.unlocking { animation: lock-turn .55s ease-in-out; }
+    @keyframes lock-turn { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-9deg); } 65% { transform: rotate(7deg); } }
+    .unlock-status { margin-top: 24px; animation: arrive .25s ease-out both; }
+    .unlock-progress { height: 6px; overflow: hidden; border-radius: 99px; background: #dedfce; }
+    .unlock-progress-fill { display: block; height: 100%; background: var(--green); border-radius: inherit; transform: scaleX(0); transform-origin: left; }
+    .unlock-progress-label { display: flex; justify-content: space-between; margin-top: 9px; color: var(--soft); font-size: 12px; }
+    .unlock-complete { animation: arrive .3s ease-out both; }
+    .lock-card h1 { color: #1c2c25; font-size: clamp(22px, 5.5vw, 32px); line-height: 1.25; letter-spacing: -.025em; }
+    .lock-card .lede { margin-top: 8px; }
+    .unlock { margin-top: 19px; }
+    label { display: block; font-size: 15px; font-weight: 700; margin-bottom: 7px; }
+    .pin-field { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid #9b9a88; background: var(--sheet); cursor: text; }
+    .pin-field:focus-within { outline: 2px solid var(--green); outline-offset: 2px; }
+    .pin-field:has(input[aria-invalid="true"]) { border-color: var(--red); }
+    .pin { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; opacity: 0; cursor: text; }
+    .pin-digit { display: grid; place-items: center; min-height: 51px; color: #6b746a; font: 700 25px/1 var(--mono); pointer-events: none; }
+    .pin-digit + .pin-digit { border-left: 1px solid #e2dccd; }
+    .pin-digit[data-filled] { color: #1c2c25; }
+    .lock-card .primary { width: 100%; margin-top: 12px; border-color: #202e25; border-radius: 2px; background: #202e25; }
+    .lock-card .primary:hover { background: #344b3d; }
+    .lock-card .hint { margin-top: 11px; }
+    .primary, .secondary { min-height: 48px; padding: 9px 18px; border: 1px solid var(--green); border-radius: 5px; font-weight: 700; }
+    .primary { color: var(--sheet); background: var(--green); }
+    .primary:hover { background: #173e34; }
+    .secondary { color: var(--green); background: transparent; }
+    .secondary:hover { background: var(--mint); }
+    .hint, .feedback { font-size: 14px; margin-top: 9px; }
+    .hint { color: var(--soft); }
+    .feedback { color: var(--red); }
+    .feedback:empty { display: none; }
+    .feedback.good { color: var(--green); }
+    .postcard { position: relative; isolation: isolate; background: var(--sheet); border: 1px solid #c5c9b9; padding: 16px; transform: rotate(-2deg); margin: 5px 10px 17px 4px; box-shadow: 0 12px 28px #213c3616; }
+    .postcard::before { content: ''; position: absolute; inset: 7px -9px -11px 9px; background: #dce5d9; border: 1px solid #c5c9b9; transform: rotate(4deg); z-index: -2; }
+    .postcard::after { content: ''; position: absolute; inset: 0; background: var(--sheet); z-index: -1; }
+    .cover-photo { aspect-ratio: 4/3; }
+    .card-caption { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 50px; color: var(--soft); font: 700 11px/1.3 var(--mono); letter-spacing: .12em; }
+    .card-stamp { position: absolute; display: grid; place-items: center; width: 92px; aspect-ratio: 1; bottom: 19px; right: 17px; border: 1px solid var(--red); outline: 1px solid var(--red); outline-offset: -6px; border-radius: 50%; background: #fffcf5ed; color: var(--red); text-align: center; font: 700 11px/1.35 var(--mono); letter-spacing: .1em; transform: rotate(11deg); }
+    .asset { overflow: hidden; position: relative; background: var(--mint); }
+    .asset.placeholder { display: grid; place-items: center; padding: 7px; border: 1px dashed #a1b4a6; text-align: center; color: var(--soft); }
+    .placeholder .asset-label { display: grid; justify-items: center; gap: 6px; font-size: 14px; }
+    .photo-icon { width: 26px; height: 20px; border: 1px solid #688579; border-radius: 2px; display: grid; place-items: center; font: 15px/1 var(--mono); }
+    .chapter { width: min(100%, 590px); margin-inline: auto; }
+    .verification-badge { display: inline-block; margin-bottom: 28px; padding: 8px 15px; background: #202e25; color: var(--sheet); font-size: 13px; letter-spacing: .08em; transform: rotate(-2deg); }
+    .verification-intro h1 { margin-top: 20px; font-size: clamp(36px, 6vw, 56px); line-height: 1.23; }
+    .verification-intro h1 span { color: var(--red); }
+    .verification-intro .lede { margin-top: 26px; line-height: 1.9; }
+    .verification-intro .primary { display: flex; justify-content: space-between; gap: 28px; margin-top: 30px; min-width: 195px; }
+    .verification-intro .hint { margin-top: 18px; font-size: 12px; }
+    .chapter.wide { width: min(100%, 805px); }
+    .panel { margin-top: 22px; padding: clamp(16px, 4vw, 29px); background: var(--sheet); border: 1px solid var(--line); border-radius: 7px; box-shadow: 0 5px 14px #213c3609; }
+    .panel .primary { margin-top: 14px; }
+    .question { margin-bottom: 13px; }
+    .answers { display: grid; gap: 8px; border: 0; margin: 0; padding: 0; }
+    .answer { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; min-height: 50px; padding: 9px 13px; background: var(--sheet); color: var(--ink); border: 1px solid var(--line); border-radius: 5px; }
+    .answer:hover { background: var(--mint); }
+    .answer[aria-pressed="true"] { background: var(--mint); border-color: var(--green); }
+    .answer.correct { border-color: var(--green); }
+    .answer.incorrect { background: #faeae4; border-color: var(--red); }
+    .answer:disabled { opacity: 1; cursor: default; }
+    .answer-key { display: grid; place-items: center; flex: 0 0 25px; height: 25px; border: 1px solid var(--line); border-radius: 50%; font: 700 12px/1 var(--mono); }
+    .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .tile { position: relative; display: block; aspect-ratio: 1; width: 100%; padding: 0; overflow: hidden; background: var(--sheet); color: var(--ink); border: 2px solid transparent; border-radius: 5px; }
+    .tile:nth-child(3n+2) .placeholder { background: #f0e7da; }
+    .tile:nth-child(3n+3) .placeholder { background: #ece7e2; }
+    .tile .asset { height: 100%; }
+    .tile[aria-pressed="true"] { border-color: var(--red); }
+    .tile[aria-pressed="true"]::after { content: '✓'; position: absolute; top: 4px; right: 4px; width: 23px; height: 23px; border-radius: 50%; background: var(--red); color: white; font: 700 15px/23px var(--sans); }
+    .tile .asset-label { font-size: clamp(11px, 2.8vw, 14px); }
+    .grid-actions { display: flex; align-items: center; justify-content: space-between; gap: 11px; margin-top: 14px; }
+    .grid-actions .primary { margin-top: 0; }
+    .puzzle { position: relative; overflow: hidden; aspect-ratio: 4/3; background: var(--mint); border-radius: 5px; }
+    .puzzle > .asset { height: 100%; }
+    .puzzle > .asset img { object-fit: fill; }
+    .puzzle-slot, .puzzle-piece { position: absolute; top: 38%; width: 25%; height: 32%; border-radius: 5px; }
+    .puzzle-slot { left: 58%; display: grid; place-items: center; border: 2px dashed #fff9ed; background: #263b339c; color: white; font-size: 13px; }
+    .puzzle-piece { left: 0; display: grid; place-items: center; border: 2px solid #fffcf5; box-shadow: 0 2px 8px #213c3660; background-color: #9ab5a3; background-size: 400% 312.5%; background-position: 77.3333% 55.8824%; background-origin: border-box; background-repeat: no-repeat; color: #183d32; font-size: 13px; }
+    .puzzle.solved .puzzle-piece { left: 58% !important; border-color: transparent; box-shadow: none; }
+    .puzzle.solved .puzzle-slot { visibility: hidden; }
+    .puzzle-controls label { margin-top: 14px; }
+    .puzzle-controls input { display: block; width: 100%; min-height: 32px; margin: 0; accent-color: var(--green); cursor: ew-resize; }
+    .reveal-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 11px; margin-top: 22px; }
+    .reveal { min-height: 83px; padding: 12px 7px; display: grid; place-items: center; align-content: center; gap: 4px; text-align: center; font-size: 14px; font-weight: 700; background: var(--sheet); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; }
+    .reveal[aria-expanded="true"] { border-color: #83a091; }
+    .reveal:hover, .reveal[aria-expanded="true"] { background: var(--mint); }
+    .reveal span:first-child { font-size: 22px; line-height: 1; color: var(--red); }
+    .reveal-content { margin-top: 12px; }
+    .reveal-content .panel { margin-top: 0; animation: arrive .25s ease-out both; }
+    .reveal-media { aspect-ratio: 4/3; margin-top: 13px; }
+    .letter { width: min(100%, 540px); margin: 0 auto; }
+    .letter p { margin-top: 12px; }
+    .letter .signature { margin-top: 17px; color: var(--red); font-family: var(--serif); }
+    .opened { color: var(--soft); font-size: 13px; }
+    .reminder { margin-top: 16px; }
+    .footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 64px; border-top: 1px solid var(--line); color: var(--soft); font-size: 13px; }
+    .reset { border: 0; text-decoration: underline; text-underline-offset: 4px; color: var(--soft); background: transparent; padding: 8px 0 8px 8px; }
+
+    @media (max-width: 700px) {
+      .wrap { width: calc(100% - 36px); }
+      .masthead { min-height: 59px; }
+      .masthead-meta { font-size: 10px; }
+      .progress { margin-top: 17px; gap: 5px; }
+      .progress li { font-size: 12px; }
+      .stage { padding: 32px 0 38px; min-height: 0; }
+      .hero { display: flex; flex-direction: column; align-items: stretch; gap: 28px; }
+      .lock-stage { padding: 22px 16px 29px; }
+      .hero > .postcard { display: none; }
+      .cover-photo { aspect-ratio: 1.65; }
+      .card-caption { min-height: 38px; }
+      .card-stamp { width: 67px; right: 10px; bottom: 11px; font-size: 9px; }
+      .tiles, .reveal-grid { gap: 5px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="masthead">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">✈</span>神秘小礼物</div>
+      <div class="masthead-meta">MYSTERY GIFT</div>
+    </header>
+    <ol class="progress" aria-label="拆礼物进度"></ol>
+    <main id="main"></main>
+    <footer class="footer"><span class="recipient-note">Nini亲启</span><button class="reset" type="button" hidden>从头再玩</button></footer>
+  </div>
+  <noscript>请在支持 JavaScript 的浏览器中打开这个包裹。</noscript>
+  <script>
+    // 个性化时只需编辑这一段。图片填入路径或 data URL，空字符串保留占位。
+    const parcel = {
+      draft: true,
+      pin: '0811',
+      pinHint: '提示：四位数字，像一个日期。',
+      recipient: '你',
+      signature: '给你带小礼物的人',
+      cover: '',
+      questions: [
+        { text: '你请我喝的第一杯咖啡是什么的？', choices: ['坚果拿铁', '话梅美式', '芝士海盐拿铁'], answer: 1, correctNote: '答对啦，是话梅美式。第一杯你请的咖啡，连同这件小事，我都好好记着呢。', incorrectNote: '是话梅美式啦。你可能把口味记混了，不过没关系，你请我喝的第一杯咖啡，我替我们记着。' },
+        { text: '我们一起分享过什么口味的烟？', choices: ['香芋味', '香草味', '草莓味'], answer: 0, correctNote: '对，是香芋味。原来你也记得，我们一起分享过的那个味道。小小一件事，现在想起来还是觉得很亲近。', incorrectNote: '是香芋味呀。口味可以记错，一起分享的那一刻，还是我们的小回忆。现在有没有想起来一点？' },
+        { text: '收到过我给的回礼是什么？', choices: ['手链', '玩偶', '项链'], answer: 2, correctNote: '没错，是项链。送出去的是一份回礼，藏在里面的是我的心意。你还记得，我有一点开心。', incorrectNote: '是项链啦。看来这份回礼还得帮你复习一下。东西可以一时记混，送给你时的那份心意，我可没有忘。' }
+      ],
+      tiles: [
+        { src: 'https://images.unsplash.com/photo-1678781395455-34cfb450285f?auto=format&fit=crop&w=480&h=480&q=80', match: false, draftLabel: '小猫' },
+        { src: 'assets/images/nini-1.png', match: true, draftLabel: 'Nini的照片' },
+        { src: 'https://images.unsplash.com/photo-1767101608062-4eadebf5a889?auto=format&fit=crop&w=480&h=480&q=80', match: false, draftLabel: '小狗' },
+        { src: 'https://images.unsplash.com/photo-1597626133663-53df9633b799?auto=format&fit=crop&w=480&h=480&q=80', match: false, draftLabel: '小猫' },
+        { src: 'assets/images/nini-2.png', match: true, draftLabel: 'Nini的照片' },
+        { src: 'https://www.10wallpaper.com/wallpaper/1600x1200/1807/Cute_Pet_Dog_Portrait_Animal_HD_Photo_1600x1200.jpg', match: false, draftLabel: '小狗' },
+        { src: 'https://images.unsplash.com/photo-1652385266812-2cef56b6839e?auto=format&fit=crop&w=480&h=480&q=80', match: false, draftLabel: '小猫' },
+        { src: 'https://images.unsplash.com/photo-1652564521843-0b4da636de85?auto=format&fit=crop&w=480&h=480&q=80', match: false, draftLabel: '小猫' },
+        { src: 'assets/images/nini-3.png', match: true, draftLabel: 'Nini的照片' }
+      ],
+      puzzle: '',
+      gift: { photo: '', title: '给 Nini 的一份小偏心', note: '挑礼物的时候，脑海里偷偷排练了你好几次拆开的表情。希望见面交给你时，能换来一个喜欢的笑。' },
+      postcard: { photo: '', note: '这趟还有几件好玩的事。下次见面，慢慢讲给你听。' },
+      letter: [
+        '在日本看到一些有意思的小东西，有几次会想，要是你在旁边，应该也会停下来多看一眼。',
+        '最后挑了一个带回来。希望你拆到这里的时候，刚好有笑一下。'
+      ]
+    };
+
+    const steps = ['档案解锁', '本人验证', '图像验证', '拼照片', '拆礼物'];
+    const root = document.getElementById('main');
+    const progress = document.querySelector('.progress');
+    const resetButton = document.querySelector('.reset');
+    const matchCount = parcel.tiles.filter(tile => tile.match).length;
+    const puzzleTarget = 58;
+    let stage = 0;
+    let verificationStarted = false;
+    let questionIndex = 0;
+    let score = 0;
+    const totalAffection = 10000;
+    let affection = totalAffection;
+    let quizResultSettled = false;
+
+    const html = value => String(value).replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
+
+    function asset(source, label, className = '', alt = label) {
+      const fallback = `<span class="asset-label"><span class="photo-icon" aria-hidden="true">⌁</span>${html(label)}</span>`;
+      const contents = source ? `<img src="${html(source)}" alt="${html(alt)}"><span class="asset-fallback" hidden>${fallback}</span>` : fallback;
+      return `<div class="asset ${source ? '' : 'placeholder'} ${className}">${contents}</div>`;
+    }
+
+    function attachImageFallbacks() {
+      root.querySelectorAll('.asset img').forEach(image => {
+        const showFallback = () => {
+          image.hidden = true;
+          image.parentElement.classList.add('placeholder');
+          image.nextElementSibling.hidden = false;
+          if (image.closest('.puzzle')) {
+            const piece = root.querySelector('.puzzle-piece');
+            piece.style.backgroundImage = '';
+            piece.textContent = '拼图块';
+          }
+        };
+        image.addEventListener('error', showFallback, { once: true });
+        if (image.complete && !image.naturalWidth) showFallback();
+      });
+    }
+
+    function heading(tag, title, detail) {
+      return `<p class="eyebrow">${tag}</p><h1 tabindex="-1">${title}</h1><p class="lede">${detail}</p>`;
+    }
+
+    function message(element, value, good = false) {
+      element.textContent = value;
+      element.classList.toggle('good', good);
+    }
+
+    function show(next, initial = false) {
+      stage = next;
+      progress.innerHTML = steps.map((name, index) => `<li ${index === stage ? 'aria-current="step"' : index < stage ? 'class="done"' : ''}>${name}</li>`).join('');
+      resetButton.hidden = stage === 0;
+      document.querySelector('.recipient-note').textContent = 'Nini亲启';
+      [showUnlock, showQuiz, showGrid, showPuzzle, showGift][stage]();
+      attachImageFallbacks();
+      if (!initial) {
+        window.scrollTo(0, 0);
+        root.querySelector('h1').focus({ preventScroll: true });
+      }
+    }
+
+    function showUnlock() {
+      root.innerHTML = `<section class="stage hero" aria-labelledby="lock-title">
+        <div class="lock-stage">
+          <div class="lock-card">
+            <p class="lock-stamp">包裹档案 / 本人查收</p>
+            <span class="lock-symbol" aria-hidden="true"></span>
+            <h1 id="lock-title" tabindex="-1">请输入档案密码</h1>
+            <p class="lede" id="pin-description">包裹已到，请验证身份。</p>
+            <form class="unlock" aria-labelledby="lock-title" novalidate>
+              <div class="pin-field">
+                <input class="pin" id="pin" name="pin" type="text" inputmode="numeric" maxlength="4" autocomplete="off" spellcheck="false" aria-label="四位档案密码" aria-describedby="pin-description pin-error">
+                ${'<span class="pin-digit" aria-hidden="true">·</span>'.repeat(4)}
+              </div>
+              <button class="primary" type="submit">验证身份</button>
+              <p class="feedback" id="pin-error" role="status"></p>
+            </form>
+          </div>
+        </div>
+        <figure class="postcard">
+          ${asset(parcel.cover, '封面旅行照预留', 'cover-photo', '从日本带回的一张旅行照片')}
+          <figcaption class="card-caption">FROM JAPAN</figcaption>
+          <div class="card-stamp" aria-hidden="true">JAPAN<br>AIR MAIL</div>
+        </figure>
+      </section>`;
+      const card = root.querySelector('.lock-card');
+      const input = document.getElementById('pin');
+      const error = document.getElementById('pin-error');
+      const digits = root.querySelectorAll('.pin-digit');
+      input.addEventListener('input', () => {
+        input.value = input.value.normalize('NFKC').replace(/[^0-9]/g, '');
+        digits.forEach((digit, index) => {
+          digit.textContent = input.value[index] || '·';
+          digit.toggleAttribute('data-filled', index < input.value.length);
+        });
+        input.removeAttribute('aria-invalid');
+        message(error, '');
+      });
+      card.querySelector('form').addEventListener('submit', event => {
+        event.preventDefault();
+        if (input.value === parcel.pin) {
+          if (card.getAttribute('aria-busy') === 'true') return;
+          card.style.minHeight = `${card.offsetHeight}px`;
+          card.setAttribute('aria-busy', 'true');
+          input.blur();
+          card.querySelector('.lock-stamp').textContent = '包裹档案 / 验证通过';
+          const symbol = card.querySelector('.lock-symbol');
+          symbol.classList.add('unlocking');
+          card.querySelector('h1').textContent = '正在开锁…';
+          card.querySelector('.lede').textContent = '身份已确认，正在打开包裹档案。';
+          card.querySelector('form').outerHTML = `
+            <div class="unlock-status">
+              <div class="unlock-progress" role="progressbar" aria-label="开锁进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="unlock-progress-fill"></span></div>
+              <p class="unlock-progress-label"><span role="status">封条正在松开</span><span class="unlock-percent" aria-hidden="true">0%</span></p>
+            </div>`;
+          const bar = card.querySelector('.unlock-progress');
+          const fill = card.querySelector('.unlock-progress-fill');
+          const percent = card.querySelector('.unlock-percent');
+          const started = performance.now();
+          function animateUnlock(now) {
+            if (!card.isConnected) return;
+            const fraction = Math.min((now - started) / 1500, 1);
+            const value = Math.round(fraction * 100);
+            fill.style.transform = `scaleX(${fraction})`;
+            bar.setAttribute('aria-valuenow', String(value));
+            percent.textContent = `${value}%`;
+            if (fraction >= .5) symbol.classList.add('open');
+            if (fraction < 1) {
+              requestAnimationFrame(animateUnlock);
+              return;
+            }
+            card.removeAttribute('aria-busy');
+            symbol.classList.remove('unlocking');
+            card.querySelector('h1').textContent = '开锁成功';
+            card.querySelector('.lede').textContent = '这份包裹，等你亲自拆开。';
+            card.querySelector('.unlock-status').innerHTML = `
+              <div class="unlock-complete"><p class="feedback good" role="status">✓ 包裹档案已打开</p><button class="primary" type="button">查看包裹</button></div>`;
+            card.querySelector('button').addEventListener('click', () => show(1));
+            card.querySelector('h1').focus({ preventScroll: true });
+          }
+          requestAnimationFrame(animateUnlock);
+          return;
+        }
+        message(error, input.value.length === 4 ? '档案密码不对，再试一次。' : '请输入四位数字。');
+        input.setAttribute('aria-invalid', 'true');
+        input.focus();
+        input.select();
+      });
+    }
+
+    function showQuiz() {
+      if (!verificationStarted) {
+        root.innerHTML = `<section class="stage chapter verification-intro">
+          <p class="verification-badge">身份验证中 / 师师专属通道</p>
+          <p class="eyebrow">检测对象：师师（疑似寿星本人）</p>
+          <h1 tabindex="-1">请证明你是师师本人，<br><span>才能领取我的神秘礼物。</span></h1>
+          <p class="lede">档案系统已启动。请完成两轮验证，确认你不是冒名顶替的机器人，生日礼物正在后方待机。</p>
+          <button class="primary start-verification" type="button">开始本人验证 <span aria-hidden="true">↓</span></button>
+          <p class="hint">⚠ 验证失败将被安排重新做人（再答一次）</p>
+        </section>`;
+        root.querySelector('.start-verification').addEventListener('click', () => {
+          verificationStarted = true;
+          showQuiz();
+          root.querySelector('h1').focus({ preventScroll: true });
+        });
+        return;
+      }
+      const question = parcel.questions[questionIndex];
+      const failed = !question && score === 0;
+      if (!question && !quizResultSettled) {
+        if (failed) affection = Math.max(0, affection - 5);
+        quizResultSettled = true;
+      }
+      const panel = question ? `
+        <div class="panel">
+          <p class="eyebrow">第 ${questionIndex + 1} / ${parcel.questions.length} 题</p>
+          <h2 class="question" id="question" tabindex="-1">${html(question.text)}</h2>
+          <div class="answers" role="group" aria-labelledby="question">${question.choices.map((choice, index) => `<button type="button" class="answer" aria-pressed="false"><span class="answer-key" aria-hidden="true">${String.fromCharCode(65 + index)}</span>${html(choice)}</button>`).join('')}</div>
+          <p class="feedback" id="answer-feedback" role="status"></p>
+          <button class="primary next" type="button" hidden>${questionIndex + 1 === parcel.questions.length ? '交卷，看看结果' : '记住啦，下一题'}</button>
+        </div>` : `
+        <div class="panel">
+          <p class="eyebrow">${score} / ${parcel.questions.length} 题答对</p>
+          <h2 tabindex="-1">${failed ? '三题全错，我要闹一点小脾气了。' : score === parcel.questions.length ? '三题全中！是我熟悉的那个 Nini。' : score === 2 ? '回忆命中率很高，疑似 Nini 本人。' : '认出一点我们的小回忆，先给你过关。'}</h2>
+          <p class="lede">${failed ? '罚你回到第一题，再认真想想我们的小事，这次可不许随便选啦。' : `第一轮本人识别完成：${score}/${parcel.questions.length}。${score === parcel.questions.length ? '原来这些小事你都记得。被你好好放在心上的感觉，真好。正式确认：Nini 本人，欢迎回来。' : score === 2 ? '看来我们的小事，你有好好记着。漏掉的那一点，下次见面我再慢慢提醒你。' : '虽然还有两段回忆需要补课，但你记得的那一件，我也很开心。剩下的，见面再陪你一起回想。'}`}</p>
+          ${score === parcel.questions.length ? '' : `<p class="feedback ${failed ? '' : 'good'}">${failed ? '本轮扣除 5 点好感度。' : '这轮不扣好感，给你留着我的偏心。'}剩余好感：${affection} / ${totalAffection}。</p>`}
+          <p class="hint">${failed ? '礼物先替你保管。把回忆找回来，我还在这里等你。' : '请前往下一关完成图像验证，礼物档案马上解锁。再靠近一点，就能拆到我的心意了。'}</p>
+          <button class="primary next" type="button">${failed ? '再给我一次机会' : '继续图像验证'}</button>
+        </div>`;
+      root.innerHTML = `<section class="stage chapter">${heading('本人验证 / 第一轮', 'Nini，请回答。', '完成三道问题，继续下一轮验证。')}${panel}</section>`;
+      const next = root.querySelector('.next');
+      if (!question) {
+        next.addEventListener('click', () => {
+          if (!failed) return show(2);
+          questionIndex = 0;
+          score = 0;
+          quizResultSettled = false;
+          showQuiz();
+          root.querySelector('h1').focus({ preventScroll: true });
+        });
+        return;
+      }
+      const buttons = [...root.querySelectorAll('.answer')];
+      buttons.forEach((button, selected) => button.addEventListener('click', () => {
+        const correct = selected === question.answer;
+        if (correct) score++;
+        buttons.forEach(answer => { answer.disabled = true; });
+        button.setAttribute('aria-pressed', 'true');
+        button.classList.add(correct ? 'correct' : 'incorrect');
+        buttons[question.answer].classList.add('correct');
+        const comment = correct ? question.correctNote : question.incorrectNote;
+        message(document.getElementById('answer-feedback'), comment, correct);
+        next.hidden = false;
+        next.focus();
+      }));
+      next.addEventListener('click', () => {
+        questionIndex++;
+        showQuiz();
+        root.querySelector('h2').focus();
+      });
+    }
+
+    function shuffleTiles(tiles) {
+      const shuffled = [...tiles];
+      for (let index = shuffled.length - 1; index > 0; index--) {
+        const other = Math.floor(Math.random() * (index + 1));
+        [shuffled[index], shuffled[other]] = [shuffled[other], shuffled[index]];
+      }
+      return shuffled;
+    }
+
+    function showGrid() {
+      const displayedTiles = shuffleTiles(parcel.tiles);
+      root.innerHTML = `<section class="stage chapter">
+        ${heading('第二关 / 图像验证码', '请找出以下图片中最可爱的照片（多选）', '系统需要确认你是本人。找出 Nini 的照片，猫咪和小狗会来捣乱。')}
+        <div class="panel">
+          <h2 class="question" style="font-size: 19px; letter-spacing: 0">☑ 选择所有最可爱的照片</h2>
+          <div class="tiles" role="group" aria-label="选择 Nini 的全部照片">${displayedTiles.map((tile, index) => `<button type="button" class="tile" aria-pressed="false" aria-label="照片 ${index + 1}${parcel.draft && !tile.src ? `，${html(tile.draftLabel)}` : ''}">${asset(tile.src, tile.draftLabel, '', '')}</button>`).join('')}</div>
+          <p class="hint">选出最可爱的照片后点击验证。</p>
+          <div class="grid-actions"><span class="hint" id="grid-count" aria-live="polite">已选 0 张</span><button class="primary verify" type="button">验证身份</button></div>
+          <p class="feedback" role="status"></p>
+        </div>
+      </section>`;
+      const selected = new Set();
+      const feedback = root.querySelector('.feedback');
+      root.querySelectorAll('.tile').forEach((button, index) => button.addEventListener('click', () => {
+        if (selected.has(index)) selected.delete(index);
+        else selected.add(index);
+        button.setAttribute('aria-pressed', selected.has(index));
+        document.getElementById('grid-count').textContent = `已选 ${selected.size} 张`;
+        message(feedback, '');
+      }));
+      root.querySelector('.verify').addEventListener('click', () => {
+        if (selected.size === matchCount && [...selected].every(index => displayedTiles[index].match)) return show(3);
+        message(feedback, selected.size === matchCount ? '猫咪小狗很可爱，但我最想找到的是你。再仔细看看？' : `要找到全部 ${matchCount} 张 Nini 的照片哦，一张也不能漏。`);
+      });
+    }
+
+    function showPuzzle() {
+      root.innerHTML = `<section class="stage chapter">
+        ${heading('最后一道封条', '把照片拼完整。', '拖动滑块，让拼图块和缺口对齐。')}
+        <div class="panel">
+          <div class="puzzle">
+            ${asset(parcel.puzzle, '拼图原图预留', '', '待拼合的照片')}
+            <div class="puzzle-slot" aria-hidden="true">${parcel.puzzle ? '' : '缺口'}</div>
+            <div class="puzzle-piece" aria-hidden="true">${parcel.puzzle ? '' : '拼图块'}</div>
+          </div>
+          <div class="puzzle-controls">
+            <label for="position">拼图块的位置</label>
+            <input type="range" id="position" min="0" max="75" step="1" value="0" aria-describedby="puzzle-feedback">
+            <p class="feedback" id="puzzle-feedback" role="status"></p>
+            <button class="primary verify" type="button">确认拼图</button>
+          </div>
+        </div>
+      </section>`;
+      const puzzle = root.querySelector('.puzzle');
+      const piece = root.querySelector('.puzzle-piece');
+      const range = document.getElementById('position');
+      const button = root.querySelector('.verify');
+      const feedback = document.getElementById('puzzle-feedback');
+      let solved = false;
+      if (parcel.puzzle) piece.style.backgroundImage = `url(${JSON.stringify(parcel.puzzle)})`;
+      range.addEventListener('input', () => {
+        piece.style.left = `${Number(range.value)}%`;
+        message(feedback, '');
+      });
+      button.addEventListener('click', () => {
+        if (solved) return show(4);
+        const delta = Number(range.value) - puzzleTarget;
+        if (Math.abs(delta) > 3) return message(feedback, delta < 0 ? '还差一点，再往右挪。' : '滑过头了，往左回一点。');
+        solved = true;
+        range.value = String(puzzleTarget);
+        range.disabled = true;
+        puzzle.classList.add('solved');
+        message(feedback, '刚刚好，包裹可以拆了。', true);
+        button.textContent = '去拆礼物';
+      });
+    }
+
+    function showGift() {
+      const cards = [
+        { title: '礼物领取券', icon: '✧', body: `<h2>${html(parcel.gift.title)}</h2><p class="lede">${html(parcel.gift.note)}</p>${asset(parcel.gift.photo, '礼物实拍预留', 'reveal-media', '日本小礼物的照片')}` },
+        { title: '旅行明信片', icon: '▤', body: `<h2>路上带回来的一格风景。</h2><p class="lede">${html(parcel.postcard.note)}</p>${asset(parcel.postcard.photo, '明信片照片预留', 'reveal-media', '旅途中看到的风景')}` },
+        { title: '一张小纸条', icon: '✉', body: `<div class="letter"><h2>给${html(parcel.recipient)}。</h2>${parcel.letter.map(line => `<p>${html(line)}</p>`).join('')}<p class="signature">—— ${html(parcel.signature)}</p></div>` }
+      ];
+      root.innerHTML = `<section class="stage chapter wide">
+        ${heading('包裹已签收', '现在，可以拆啦。', '里面有三张卡片，想先拆哪张都可以。')}
+        <div class="reveal-grid" role="group" aria-label="包裹里的三张卡片">${cards.map((card, index) => `<button type="button" class="reveal" aria-expanded="false" aria-controls="reveal-${index}"><span aria-hidden="true">${card.icon}</span><span>${card.title}</span><span class="opened" hidden>已拆开</span></button>`).join('')}</div>
+        <div class="reveal-content">${cards.map((card, index) => `<article class="panel" id="reveal-${index}" hidden>${card.body}</article>`).join('')}</div>
+        <p class="hint reminder" role="status"></p>
+      </section>`;
+      const cardsOpened = new Set();
+      const buttons = [...root.querySelectorAll('.reveal')];
+      const panels = [...root.querySelectorAll('.reveal-content article')];
+      buttons.forEach((button, index) => button.addEventListener('click', () => {
+        const opening = button.getAttribute('aria-expanded') === 'false';
+        buttons.forEach((other, otherIndex) => {
+          const expanded = opening && other === button;
+          other.setAttribute('aria-expanded', expanded);
+          panels[otherIndex].hidden = !expanded;
+        });
+        if (!opening) return;
+        cardsOpened.add(index);
+        button.querySelector('.opened').hidden = false;
+        if (cardsOpened.size === cards.length) root.querySelector('.reminder').textContent = '三张都拆开了。礼物见面给你。';
+      }));
+    }
+
+    resetButton.addEventListener('click', () => {
+      verificationStarted = false;
+      quizResultSettled = false;
+      questionIndex = 0;
+      score = 0;
+      show(0);
+    });
+    show(0, true);
+  </script>
+</body>
+</html>
